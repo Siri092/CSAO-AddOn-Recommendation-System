@@ -1,0 +1,49 @@
+
+---
+
+## Dataset
+
+Synthetic dataset simulating:
+- 1000 users
+- 50 restaurants
+- 200 food items
+- 10,000 cart interactions
+
+Behavioral assumptions include:
+- Biryani paired with Raita
+- Pizza paired with Garlic Bread
+- Dinner has higher dessert probability
+
+---
+
+## Modeling Approach
+
+1. Baseline: Co-occurrence probability
+2. Advanced Model: XGBoost classifier
+
+Evaluation Metrics:
+- AUC
+- Precision@8
+- Recall@8
+- NDCG
+
+---
+
+## Business Impact
+
+Simulated 7% improvement in add-on acceptance leads to significant AOV lift.
+
+---
+
+## How to Run
+
+1. Run `data_generation.ipynb`
+2. Run `model_training.ipynb`
+3. Check evaluation metrics
+
+---
+
+## Author
+
+Your Name  
+College Name  

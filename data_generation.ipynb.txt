@@ -1,0 +1,59 @@
+# Import Libraries
+import pandas as pd
+import numpy as np
+import random
+
+# Set random seed
+random.seed(42)
+np.random.seed(42)
+
+# Users and Restaurants
+users = list(range(1, 1001))
+restaurants = list(range(1, 51))
+
+# Food Categories
+main_items = ["Biryani", "Pizza", "Burger", "Fried Rice", "Pasta"]
+beverages = ["Coke", "Pepsi", "Sprite", "Lemonade"]
+desserts = ["IceCream", "Brownie", "Gulab Jamun"]
+sides = ["Fries", "Garlic Bread", "Raita"]
+
+all_addons = beverages + desserts + sides
+time_of_day = ["Breakfast", "Lunch", "Dinner", "Evening"]
+
+# Behavioral probabilities
+addon_probabilities = {
+    "Biryani": {"Raita": 0.6, "Coke": 0.5, "Gulab Jamun": 0.3},
+    "Pizza": {"Garlic Bread": 0.7, "Coke": 0.6, "Brownie": 0.4},
+    "Burger": {"Fries": 0.8, "Pepsi": 0.6, "IceCream": 0.3},
+    "Fried Rice": {"Sprite": 0.5, "Raita": 0.4},
+    "Pasta": {"Garlic Bread": 0.6, "Lemonade": 0.4}
+}
+
+data = []
+
+for _ in range(10000):
+    user = random.choice(users)
+    restaurant = random.choice(restaurants)
+    main = random.choice(main_items)
+    time = random.choice(time_of_day)
+    
+    for addon in all_addons:
+        price = random.randint(30, 200)
+        prob = addon_probabilities.get(main, {}).get(addon, 0.1)
+        
+        # Dinner higher dessert probability
+        if time == "Dinner" and addon in desserts:
+            prob += 0.1
+        
+        added = 1 if random.random() < prob else 0
+        
+        data.append([user, restaurant, main, addon, time, price, added])
+
+df = pd.DataFrame(data, columns=[
+    "user_id", "restaurant_id", "main_item",
+    "addon_item", "time_of_day", "price", "added"
+])
+
+df.to_csv("../data/csao_synthetic_data.csv", index=False)
+
+df.head()

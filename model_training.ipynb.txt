@@ -1,0 +1,36 @@
+# Import Libraries
+import pandas as pd
+import numpy as np
+from sklearn.model_selection import train_test_split
+from sklearn.metrics import roc_auc_score
+from xgboost import XGBClassifier
+
+# Load Dataset
+df = pd.read_csv("../data/csao_synthetic_data.csv")
+
+# One-hot encoding categorical features
+df = pd.get_dummies(df, columns=["main_item", "addon_item", "time_of_day"], drop_first=True)
+
+X = df.drop("added", axis=1)
+y = df["added"]
+
+# Train-test split (Temporal simulation)
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
+
+# Train Model
+model = XGBClassifier(
+    n_estimators=100,
+    max_depth=5,
+    learning_rate=0.1,
+    use_label_encoder=False,
+    eval_metric="logloss"
+)
+
+model.fit(X_train, y_train)
+
+# Predictions
+y_pred_prob = model.predict_proba(X_test)[:,1]
+
+# AUC
+auc = roc_auc_score(y_test, y_pred_prob)
+print("AUC Score:", auc)
